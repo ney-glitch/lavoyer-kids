@@ -8,7 +8,8 @@ import { BarraMobile } from "@/components/BarraMobile";
 
 export default function Home() {
   const { hero, graduacao, perguntas, textos, unidades } = site;
-  const ultimo = graduacao.niveis - 1;
+  const niveis = graduacao.niveis;
+  const completa = niveis.every((n) => n.texto);
 
   return (
     <>
@@ -21,25 +22,31 @@ export default function Home() {
               <h2>{graduacao.titulo}</h2>
               <p>{graduacao.texto}</p>
             </div>
-            <ol className="escada" aria-label={graduacao.titulo}>
-              {Array.from({ length: graduacao.niveis }, (_, i) => (
-                <li key={i} className="degrau" style={{ "--i": i } as React.CSSProperties}>
-                  <span className="pulseira" aria-hidden="true" />
+            <ol className={completa ? "escada escada-completa" : "escada"} aria-label={graduacao.titulo}>
+              {niveis.map((n, i) => (
+                <li
+                  key={i}
+                  className="degrau"
+                  style={{ "--i": i, ...(n.pulseira ? { "--cor-pulseira": n.pulseira } : {}) } as React.CSSProperties}
+                >
+                  <span className={n.pulseira ? "pulseira pulseira-cor" : "pulseira"} aria-hidden="true" />
                   <span className="degrau-num">{i + 1}</span>
-                  <h3>{graduacao.rotuloNivel(i + 1)}</h3>
-                  {i === 0 && <p>{graduacao.inicio}</p>}
-                  {i === ultimo && <p>{graduacao.topo}</p>}
+                  <h3>{n.nome ?? graduacao.rotuloNivel(i + 1)}</h3>
+                  {n.texto && <p>{n.texto}</p>}
                 </li>
               ))}
             </ol>
-            <div className="escada-legenda">
-              <p>
-                <strong>{graduacao.rotuloNivel(1)}</strong> {graduacao.inicio}
-              </p>
-              <p>
-                <strong>{graduacao.rotuloNivel(graduacao.niveis)}</strong> {graduacao.topo}
-              </p>
-            </div>
+            {!completa && (
+              <div className="escada-legenda">
+                {niveis.map((n, i) =>
+                  n.texto ? (
+                    <p key={i}>
+                      <strong>{n.nome ?? graduacao.rotuloNivel(i + 1)}</strong> {n.texto}
+                    </p>
+                  ) : null,
+                )}
+              </div>
+            )}
             <p className="nota-pulseira">{graduacao.notaPulseira}</p>
             <ul className="graduacao-destaques">
               {graduacao.destaques.map((d) => (

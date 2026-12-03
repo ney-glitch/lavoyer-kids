@@ -558,6 +558,17 @@ button.botao {
 .degrau p {
   display: none;
 }
+.escada-completa .degrau {
+  --altura: calc(200px + var(--i) * 40px);
+}
+.escada-completa .degrau p {
+  display: block;
+}
+.pulseira-cor,
+.degrau:last-child .pulseira-cor {
+  background: var(--cor-pulseira);
+  border-color: color-mix(in srgb, var(--cor-pulseira) 70%, #000);
+}
 .duvidas {
   background: #fff;
 }
@@ -594,7 +605,7 @@ button.botao {
 .frase-foto img {
   object-fit: cover;
 }
-.frase-foto:nth-child(2) {
+.frase-foto:nth-child(3n + 2) {
   transform: translateY(-40px);
 }
 .frase-texto {
@@ -832,7 +843,7 @@ button.botao {
     gap: 20px;
     margin: 40px 0;
   }
-  .frase-foto:nth-child(2) {
+  .frase-foto:nth-child(3n + 2) {
     transform: translateY(-16px);
   }
   .barra-mobile-wrap {

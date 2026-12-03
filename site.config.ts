@@ -50,7 +50,7 @@ export const site = {
     titulo: "A rotina do seu filho não precisa ser um tédio.",
     texto:
       "Calistenia para crianças de 6 a 12 anos: menos tela, mais movimento e professores que ensinam cada exercício no tempo da criança. Ela descobre a própria força, faz amigos e sobe de nível na graduação.",
-    cta: "Agendar aula experimental",
+    cta: "Agendar semana experimental",
   },
 
   // Abertura em painéis: o menu troca o conteúdo da abertura em vez de rolar a página.
@@ -85,11 +85,11 @@ export const site = {
   },
 
   experimental: {
-    titulo: "Aula experimental em três passos",
+    titulo: "Semana experimental em três passos",
     passos: [
       "Escolha a unidade mais perto de você.",
       "Chame a unidade no WhatsApp e marque o melhor horário para a criança.",
-      "Venha com roupa confortável e uma garrafinha de água: um professor acompanha a aula inteira.",
+      "Venha com roupa confortável e uma garrafinha de água: um professor acompanha cada aula.",
     ],
   },
 
@@ -108,11 +108,19 @@ export const site = {
     titulo: "Todo herói começa pequeno.",
     texto:
       "A Graduação Lavoyer Kids acontece uma vez por ano em cada unidade. Na frente da família, dos professores e da turma, cada criança executa os movimentos do próximo nível. É a evolução de um ano inteiro, comemorada por todo mundo.",
-    // Nomes e conteúdo dos níveis Kids ainda não confirmados pela Lavoyer: a escada mostra só o começo e o topo.
-    niveis: 7,
+    // Níveis Kids: preencha nome, texto e cor da pulseira quando a Lavoyer confirmar.
+    // Enquanto algum nível estiver sem texto, a escada mostra só os textos que existem, numa legenda abaixo dela.
+    // Com os sete textos preenchidos, cada degrau passa a mostrar o próprio texto.
+    niveis: [
+      { texto: "Primeiros movimentos, equilíbrio e coordenação." },
+      {},
+      {},
+      {},
+      {},
+      {},
+      { texto: "Muscle-up, parada de mão e L-sit, com técnica." },
+    ] as { nome?: string; texto?: string; pulseira?: string }[], // pulseira: cor em hexadecimal, ex.: "#f2c230"
     rotuloNivel: (n: number) => `Nível ${n}`,
-    inicio: "Primeiros movimentos, equilíbrio e coordenação.",
-    topo: "Muscle-up, parada de mão e L-sit, com técnica.",
     notaPulseira: "Cada nível tem a sua pulseira. Quem se gradua ganha a pulseira nova e o certificado.",
     destaques: [
       { titulo: "Com a família na plateia", texto: "Pais e mães assistem de perto e vibram com cada movimento." },
@@ -174,12 +182,12 @@ export const site = {
     },
   ] satisfies Unidade[],
 
-  mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer Kids e quero agendar uma aula experimental do Kids na unidade ${nome}.`,
+  mensagemUnidade: (nome: string) => `Olá! Vim pelo site da Lavoyer Kids e quero agendar a semana experimental do Kids na unidade ${nome}.`,
 
   perguntas: [
     {
       p: "Meu filho nunca fez esporte. Ele consegue?",
-      r: "Consegue. Na aula experimental o professor vê o que a criança já faz, e ela começa pelo nível que corresponde ao corpo dela hoje.",
+      r: "Consegue. Na semana experimental o professor vê o que a criança já faz, e ela começa pelo nível que corresponde ao corpo dela hoje.",
     },
     {
       p: "Calistenia é segura para criança?",
@@ -195,7 +203,7 @@ export const site = {
       r: "Uma vez por ano, cada unidade faz a sua graduação. A criança executa os movimentos do próximo nível na frente da turma e da família, e quem se gradua ganha a pulseira nova e o certificado.",
     },
     { p: "Quais são os horários das turmas?", r: "Variam em cada unidade, conforme as turmas montadas. Chame a unidade no WhatsApp para ver o melhor horário para a criança." },
-    { p: "O que levar na primeira aula?", r: "Roupa confortável e uma garrafinha de água." },
+    { p: "O que levar na semana experimental?", r: "Roupa confortável e uma garrafinha de água." },
   ],
 
   rastreamento: {

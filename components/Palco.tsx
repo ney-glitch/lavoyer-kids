@@ -27,7 +27,7 @@ function Voltar({ rotulo, onClick }: { rotulo: string; onClick: () => void }) {
 }
 
 function EscadaMarca({ painel }: { painel: Painel }) {
-  const total = site.graduacao.niveis;
+  const total = site.graduacao.niveis.length;
   return (
     <div className="marca-escada" style={{ "--subiu": DEGRAU_DO_PAINEL[painel] } as React.CSSProperties}>
       {Array.from({ length: total }, (_, i) => (
