@@ -63,7 +63,13 @@ export const site = {
       { id: "unidades", rotulo: "Unidades" },
       { id: "pais", rotulo: "Para os pais" },
     ] satisfies { id: Painel; rotulo: string }[],
-    fotos: {} as Partial<Record<Painel, { src: string; alt: string }>>,
+    fotos: {
+      inicio: { src: "/fotos/heroina-kids.jpg", alt: "Menina comemorando com o braço erguido em frente ao letreiro Lavoyer Kids" },
+      metodologia: { src: "/fotos/professor-argolas.jpg", alt: "Professor ajudando uma aluna nas argolas" },
+      aula: { src: "/fotos/aula-argolas.jpg", alt: "Professor acompanhando uma aluna pendurada nas argolas" },
+      unidades: { src: "/fotos/turma-kids.jpg", alt: "Turma do Kids reunida com os professores em frente ao letreiro" },
+      pais: { src: "/fotos/turma-professora.jpg", alt: "Crianças sorrindo sentadas ao lado da professora" },
+    } as Partial<Record<Painel, { src: string; alt: string }>>,
     verGraduacao: "Ver como funciona a graduação",
   },
 
@@ -112,9 +118,9 @@ export const site = {
     // Enquanto algum nível estiver sem texto, a escada mostra só os textos que existem, numa legenda abaixo dela.
     // Com os sete textos preenchidos, cada degrau passa a mostrar o próprio texto.
     niveis: [
-      { texto: "Primeiros movimentos, equilíbrio e coordenação." },
-      {},
-      {},
+      { texto: "Pendurar na barra, agachamento, remada australiana e sustentação nas paralelas." },
+      { texto: "L-sit grupado, posição de três apoios, sustentação nas argolas e vela." },
+      { texto: "Primeiras barras e paralelas, L-sit esticado, frog e tuck back lever." },
       {},
       {},
       {},
@@ -128,7 +134,14 @@ export const site = {
       { titulo: "Coragem que vai além do treino", texto: "A criança descobre que consegue e leva isso para a escola e para casa." },
     ],
     frase: "Do primeiro “não consigo” ao “deixa eu tentar de novo”.",
-    fotos: [] as { src: string; alt: string }[],
+    fotos: [
+      { src: "/fotos/capa-heroi.jpg", alt: "Menina de capa azul fazendo pose de herói" },
+      { src: "/fotos/camiseta-heroi.jpg", alt: "Aluna de costas com a camiseta Todo herói começa pequeno" },
+      { src: "/fotos/capa-paralelas.jpg", alt: "Menina de capa sustentando o corpo nas paralelas" },
+      { src: "/fotos/invertida-argolas.jpg", alt: "Professor apoiando uma aluna de cabeça para baixo" },
+      { src: "/fotos/paralelas-kids.jpg", alt: "Crianças treinando nas paralelas e nas argolas" },
+      { src: "/fotos/argolas-de-cabeca-para-baixo.jpg", alt: "Aluna de cabeça para baixo nas argolas" },
+    ] as { src: string; alt: string }[],
   },
 
   unidades: [
