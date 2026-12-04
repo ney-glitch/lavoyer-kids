@@ -10,7 +10,7 @@ import { IconeWhatsApp } from "@/components/Icones";
 // em vez de rolar a página. O painel aberto fica no endereço (#unidades etc.) para poder ser compartilhado.
 const PAINEIS: Painel[] = ["inicio", "metodologia", "aula", "unidades", "pais"];
 
-// Sem foto real, o lado da imagem mostra uma escada de sete degraus: o símbolo sobe um degrau a cada painel.
+// Sem foto real, o lado da imagem mostra uma escada com um degrau por nível: o símbolo sobe um degrau a cada painel.
 const DEGRAU_DO_PAINEL: Record<Painel, number> = { inicio: 0, metodologia: 2, aula: 3, unidades: 4, pais: 6 };
 
 function painelDoEndereco(): Painel {
@@ -29,7 +29,7 @@ function Voltar({ rotulo, onClick }: { rotulo: string; onClick: () => void }) {
 function EscadaMarca({ painel }: { painel: Painel }) {
   const total = site.graduacao.niveis.length;
   return (
-    <div className="marca-escada" style={{ "--subiu": DEGRAU_DO_PAINEL[painel] } as React.CSSProperties}>
+    <div className="marca-escada" style={{ "--subiu": Math.min(DEGRAU_DO_PAINEL[painel], total - 1), "--n": total } as React.CSSProperties}>
       {Array.from({ length: total }, (_, i) => (
         <span key={i} className="marca-degrau" style={{ "--i": i } as React.CSSProperties} />
       ))}

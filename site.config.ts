@@ -29,7 +29,7 @@ export const site = {
   seo: {
     titulo: "Lavoyer Kids | Calistenia para crianças de 6 a 12 anos",
     descricao:
-      "Calistenia infantil com professores preparados, sete níveis adaptados para a idade e graduação própria. Os pais podem treinar no mesmo horário. Unidades em Porto Velho, Belo Horizonte, Vale do Sereno e Brasília.",
+      "Calistenia infantil com professores preparados, seis níveis adaptados para a idade e graduação própria. Os pais podem treinar no mesmo horário. Unidades em Porto Velho, Belo Horizonte, Vale do Sereno e Brasília.",
     imagem: "/og-kids.jpg",
   },
 
@@ -74,9 +74,9 @@ export const site = {
   },
 
   metodologia: {
-    titulo: "Sete níveis no tempo de cada criança",
+    titulo: "Seis níveis no tempo de cada criança",
     texto:
-      "É a metodologia da Lavoyer, com os sete níveis adaptados para a fase de desenvolvimento infantil. A criança começa pelo que o corpo dela já faz, aprende cada movimento com progressão e só avança quando está pronta.",
+      "É a metodologia da Lavoyer, com seis níveis adaptados para a fase de desenvolvimento infantil. A criança começa pelo que o corpo dela já faz, aprende cada movimento com progressão e só avança quando está pronta.",
     pontos: ["Consciência corporal e coordenação", "Força, equilíbrio e autonomia", "Coragem para tentar de novo", "Amizade e trabalho em equipe"],
   },
 
@@ -116,15 +116,15 @@ export const site = {
       "A Graduação Lavoyer Kids acontece uma vez por ano em cada unidade. Na frente da família, dos professores e da turma, cada criança executa os movimentos do próximo nível. É a evolução de um ano inteiro, comemorada por todo mundo.",
     // Níveis Kids: preencha nome, texto e cor da pulseira quando a Lavoyer confirmar.
     // Enquanto algum nível estiver sem texto, a escada mostra só os textos que existem, numa legenda abaixo dela.
-    // Com os sete textos preenchidos, cada degrau passa a mostrar o próprio texto.
+    // Com todos os textos preenchidos, cada degrau passa a mostrar o próprio texto.
+    // Seis níveis, conforme as placas do Lavoyer Kids (PDFs enviados pelo Ney em 04/12). Cores das pulseiras ainda não informadas.
     niveis: [
-      { texto: "Pendurar na barra, agachamento, remada australiana e sustentação nas paralelas." },
-      { texto: "L-sit grupado, posição de três apoios, sustentação nas argolas e vela." },
-      { texto: "Primeiras barras e paralelas, L-sit esticado, frog e tuck back lever." },
-      {},
-      {},
-      {},
-      { texto: "Muscle-up, parada de mão e L-sit, com técnica." },
+      { texto: "Barra, agachamento, remada australiana, paralelas e abdominal." },
+      { texto: "L-sit grupado, três apoios, argolas, flexão com joelho e vela." },
+      { texto: "Primeiras barras, paralelas, L-sit esticado, tuck back lever e frog." },
+      { texto: "Barras, paralelas, elbow lever, back lever com uma perna e parada de mão." },
+      { texto: "Muscle-up na barra e na argola, press to handstand e back lever." },
+      { texto: "Barra e paralela com carga, tuck front lever, HSPU e tuck planche." },
     ] as { nome?: string; texto?: string; pulseira?: string }[], // pulseira: cor em hexadecimal, ex.: "#f2c230"
     rotuloNivel: (n: number) => `Nível ${n}`,
     notaPulseira: "Cada nível tem a sua pulseira. Quem se gradua ganha a pulseira nova e o certificado.",

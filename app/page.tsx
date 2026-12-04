@@ -22,7 +22,7 @@ export default function Home() {
               <h2>{graduacao.titulo}</h2>
               <p>{graduacao.texto}</p>
             </div>
-            <ol className={completa ? "escada escada-completa" : "escada"} aria-label={graduacao.titulo}>
+            <ol className={completa ? "escada escada-completa" : "escada"} aria-label={graduacao.titulo} style={{ "--n": niveis.length } as React.CSSProperties}>
               {niveis.map((n, i) => (
                 <li
                   key={i}

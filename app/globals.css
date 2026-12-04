@@ -437,7 +437,7 @@ button.botao {
   position: absolute;
   inset: 22% 9% 12%;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(var(--n, 7), 1fr);
   grid-template-rows: 1fr;
   align-items: end;
   --gap: 8px;
@@ -484,7 +484,7 @@ button.botao {
 }
 .escada {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(var(--n, 7), 1fr);
   align-items: end;
   gap: 8px;
 }
@@ -732,7 +732,7 @@ button.botao {
 
 @media (max-width: 1080px) {
   .escada {
-    grid-template-columns: repeat(7, minmax(190px, 1fr));
+    grid-template-columns: repeat(var(--n, 7), minmax(190px, 1fr));
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: 12px;
