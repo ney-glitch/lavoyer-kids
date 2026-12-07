@@ -665,6 +665,7 @@ html.js .degrau[data-acende]:not(.acesa) p {
     flex: none;
   }
   .capa-unidades {
+    justify-content: flex-start;
     align-items: center;
   }
 }
