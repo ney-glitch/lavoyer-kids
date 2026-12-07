@@ -15,8 +15,6 @@ export type Unidade = {
   instagram: string;
 };
 
-export type Painel = "inicio" | "metodologia" | "aula" | "unidades" | "pais";
-
 export const site = {
   slug: "lavoyer-kids", // igual ao slug na tabela public.sites do Supabase
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kids.lavoyer.com.br",
@@ -35,9 +33,11 @@ export const site = {
 
   textos: {
     navRotulo: "Seções do site",
+    nav: { metodologia: "Metodologia", graduacao: "Graduação", pais: "Para os pais", duvidas: "Dúvidas" },
+    voltar: "Voltar ao início",
     unidadesTitulo: "Escolha a unidade",
     unidadesNota: "Os horários das turmas Kids variam em cada unidade. Confirme o melhor para a criança no WhatsApp.",
-    agendar: "Agendar experimental",
+    agendar: "Agendar",
     comoChegar: "Como chegar",
     duvidasTitulo: "Dúvidas dos pais",
     rodapeNota: "Calistenia infantil com a metodologia Lavoyer, em todas as unidades da rede.",
@@ -46,31 +46,17 @@ export const site = {
     instagramUnidade: (handle: string) => `@${handle}`,
   },
 
+  // Capa no mesmo modelo do site da rede: só a headline sobre a foto e três cartões (decisão do Ney em 07/12)
   hero: {
-    titulo: "A rotina do seu filho não precisa ser um tédio.",
-    texto:
-      "Calistenia para crianças de 6 a 12 anos: menos tela, mais movimento e professores que ensinam cada exercício no tempo da criança. Ela descobre a própria força, faz amigos e sobe de nível na graduação.",
+    titulo: "Todo herói começa pequeno.",
     cta: "Agendar semana experimental",
-  },
-
-  // Abertura em painéis: o menu troca o conteúdo da abertura em vez de rolar a página.
-  // Sem foto real ainda, o lado da imagem mostra a marca. Quando as fotos chegarem, preencha "fotos".
-  paineis: {
-    voltar: "Voltar ao início",
-    menu: [
-      { id: "metodologia", rotulo: "Metodologia" },
-      { id: "aula", rotulo: "Como é a aula" },
-      { id: "unidades", rotulo: "Unidades" },
-      { id: "pais", rotulo: "Para os pais" },
-    ] satisfies { id: Painel; rotulo: string }[],
-    fotos: {
-      inicio: { src: "/fotos/heroina-kids.jpg", alt: "Menina comemorando com o braço erguido em frente ao letreiro Lavoyer Kids" },
-      metodologia: { src: "/fotos/professor-argolas.jpg", alt: "Professor ajudando uma aluna nas argolas" },
-      aula: { src: "/fotos/aula-argolas.jpg", alt: "Professor acompanhando uma aluna pendurada nas argolas" },
-      unidades: { src: "/fotos/turma-kids.jpg", alt: "Turma do Kids reunida com os professores em frente ao letreiro" },
-      pais: { src: "/fotos/familia-graduacao.jpg", alt: "Família com as filhas em frente ao painel da Graduação Lavoyer Kids" },
-    } as Partial<Record<Painel, { src: string; alt: string }>>,
-    verGraduacao: "Ver como funciona a graduação",
+    foto: "/fotos/heroina-kids.jpg",
+    fotoAlt: "Menina comemorando com o braço erguido em frente ao letreiro Lavoyer Kids",
+    cartoes: [
+      { acao: "agendar", etiqueta: "4 unidades", titulo: "Agendar semana experimental", href: "#agendar" },
+      { acao: "link", etiqueta: "Seis níveis, de 6 a 12 anos", titulo: "Conheça a metodologia", href: "#metodologia" },
+      { acao: "link", etiqueta: "Treino no mesmo horário", titulo: "Para os pais", href: "#pais" },
+    ],
   },
 
   metodologia: {
@@ -78,6 +64,8 @@ export const site = {
     texto:
       "É a metodologia da Lavoyer, com seis níveis adaptados para a fase de desenvolvimento infantil. A criança começa pelo que o corpo dela já faz, aprende cada movimento com progressão e só avança quando está pronta.",
     pontos: ["Consciência corporal e coordenação", "Força, equilíbrio e autonomia", "Coragem para tentar de novo", "Amizade e trabalho em equipe"],
+    foto: "/fotos/professor-argolas.jpg",
+    fotoAlt: "Professor ajudando uma aluna nas argolas",
   },
 
   aula: {
@@ -88,6 +76,8 @@ export const site = {
       { titulo: "Errar faz parte do treino", texto: "Cada tentativa conta. A criança aprende a persistir e comemora quando o movimento finalmente sai." },
       { titulo: "Uma turma que torce junto", texto: "A turma vibra com cada conquista, do primeiro apoio à graduação." },
     ],
+    foto: "/fotos/aula-argolas.jpg",
+    fotoAlt: "Professor acompanhando uma aluna pendurada nas argolas",
   },
 
   experimental: {
@@ -108,10 +98,13 @@ export const site = {
       { titulo: "Você acompanha a evolução", texto: "Na graduação, a família assiste de perto a criança mostrar o que aprendeu." },
     ],
     linkRede: { rotulo: "Conheça a Lavoyer para adultos", url: "https://www.lavoyer.com.br" },
+    foto: "/fotos/familia-graduacao.jpg",
+    fotoAlt: "Família com as filhas em frente ao painel da Graduação Lavoyer Kids",
   },
 
   graduacao: {
-    titulo: "Todo herói começa pequeno.",
+    // "Todo herói começa pequeno." virou a headline da capa em 07/12
+    titulo: "Uma conquista por ano, com a família na plateia.",
     texto:
       "A Graduação Lavoyer Kids acontece uma vez por ano em cada unidade. Na frente da família, dos professores e da turma, cada criança executa os movimentos do próximo nível. É a evolução de um ano inteiro, comemorada por todo mundo.",
     // Níveis Kids: preencha nome, texto e cor da pulseira quando a Lavoyer confirmar.

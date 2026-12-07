@@ -46,10 +46,16 @@ const dadosEstruturados = {
   })),
 };
 
+const marcarAnimacoes = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('lvk-intro'))d.classList.add('sem-intro');else sessionStorage.setItem('lvk-intro','1')}catch(e){d.classList.add('sem-intro')}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const gtm = site.rastreamento.gtmId;
   return (
-    <html lang="pt-BR" className={`${titulos.variable} ${texto.variable}`}>
+    <html lang="pt-BR" className={`${titulos.variable} ${texto.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Antes da primeira pintura: liga as animações de rolagem e mostra a abertura só na primeira visita da sessão */}
+        <script dangerouslySetInnerHTML={{ __html: marcarAnimacoes }} />
+      </head>
       <body>
         {gtm && (
           <>

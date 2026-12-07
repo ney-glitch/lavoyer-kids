@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
+import { AbrirUnidades } from "@/components/PainelCapa";
 
-// Barra fixa do celular: aparece quando a abertura sai da tela e leva de volta ao painel de unidades.
-export function BarraMobile({ alvo, painel, children }: { alvo: string; painel: string; children: React.ReactNode }) {
+// Barra fixa do celular: aparece quando a capa sai da tela e abre a gaveta de unidades.
+export function BarraMobile({ alvo, children }: { alvo: string; children: React.ReactNode }) {
   const [visivel, setVisivel] = useState(false);
   useEffect(() => {
     const el = document.getElementById(alvo);
@@ -13,16 +14,7 @@ export function BarraMobile({ alvo, painel, children }: { alvo: string; painel: 
   }, [alvo]);
   return (
     <div className="barra-mobile-wrap" data-visivel={visivel}>
-      <a
-        href={`#${painel}`}
-        className="barra-mobile"
-        onClick={() => {
-          window.dispatchEvent(new Event("abrir-painel"));
-          document.getElementById(alvo)?.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        {children}
-      </a>
+      <AbrirUnidades className="barra-mobile">{children}</AbrirUnidades>
     </div>
   );
 }
