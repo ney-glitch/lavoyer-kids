@@ -2,7 +2,8 @@
 
 # Site Lavoyer Kids, kids.lavoyer.com.br (padrão UC Site Kit, protocolo v5)
 
-- Submarca da rede Lavoyer (`ney-glitch/lavoyer-site`): mesmo modelo de abertura em painéis e graduação, identidade própria em azul.
+- Submarca da rede Lavoyer (`ney-glitch/lavoyer-site`): mesmo modelo de capa (abertura animada, headline sobre a foto, três cartões e unidades abrindo na própria capa), identidade própria em azul.
+- A versão anterior, com abertura em painéis, está guardada no ramo `versao-paineis` (decisão do Ney em 07/12).
 - Conteúdo, contatos, fotos e IDs públicos: só em `site.config.ts`. Componentes não têm texto fixo de cliente.
 - Rastreamento: `lib/tracking.ts`. Toda conversão chama `registrarConversao(evento)`, que empurra no dataLayer
   e grava em `public.site_leads` via RPC `registrar_lead_site`. Eventos: whatsapp_click, form_submit, call_click.
